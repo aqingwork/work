@@ -1,815 +1,243 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>个人接稿站 | 开放委托中</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品集</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, "Helvetica Neue", sans-serif;
+    background: #fff; color: #111; line-height: 1.5;
+  }
 
-        body {
-            background-color: #F4F7FC;  /* 柔和白灰基底 */
-            background-image: radial-gradient(circle at 10% 20%, rgba(59, 158, 143, 0.03) 0%, transparent 40%),
-                              radial-gradient(circle at 90% 70%, rgba(106, 156, 191, 0.03) 0%, transparent 50%);
-            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
-            color: #1E2A32;
-            line-height: 1.5;
-            scroll-behavior: smooth;
-        }
+  /* ===== 顶部导航 ===== */
+  .site-header {
+    position: sticky; top: 0; background: #fff; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 2rem; border-bottom: 1px solid #eee;
+  }
+  .logo { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.1em; }
+  .logo a { text-decoration: none; color: inherit; }
 
-        /* 滚动条优雅处理 */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #E9EEF3;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #9AB9CF;
-            border-radius: 8px;
-        }
+  .nav { display: flex; align-items: center; gap: 1.6rem; }
+  .nav-text { display: flex; align-items: center; gap: 1.6rem; }
+  .nav-text a {
+    text-decoration: none; color: #555; font-size: 0.9rem;
+    letter-spacing: 0.08em; transition: color 0.2s;
+  }
+  .nav-text a:hover, .nav-text a.active { color: #000; }
 
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem 4rem;
-        }
+  .social { display: flex; gap: 1rem; list-style: none; }
+  .social a { display: inline-flex; width: 20px; height: 20px; color: #555; }
+  .social svg { width: 100%; height: 100%; fill: currentColor; }
+  .social a:hover { color: #000; }
 
-        /* 磨砂玻璃卡片 — 白色/浅色版本 */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.72);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: 2rem;
-            border: 1px solid rgba(59, 158, 143, 0.2);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
-            transition: transform 0.2s ease, box-shadow 0.2s;
-        }
-        .glass-card:hover {
-            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.08);
-            transform: translateY(-2px);
-            border-color: rgba(59, 158, 143, 0.4);
-        }
+  .hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; }
+  .hamburger i { display: block; width: 22px; height: 2px; background: #111; }
 
-        /* 按钮体系 */
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: #3B9E8F;
-            border: none;
-            padding: 0.7rem 1.8rem;
-            border-radius: 3rem;
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: white;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            text-decoration: none;
-            box-shadow: 0 2px 6px rgba(59, 158, 143, 0.2);
-        }
-        .btn-primary:hover {
-            background: #2C8C7C;
-            transform: translateY(-1px);
-            box-shadow: 0 6px 12px rgba(59, 158, 143, 0.25);
-        }
-        .btn-outline {
-            background: transparent;
-            border: 1px solid #9AB9CF;
-            padding: 0.5rem 1.2rem;
-            border-radius: 3rem;
-            color: #2C5A6E;
-            font-weight: 500;
-            transition: 0.2s;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-        .btn-outline:hover {
-            border-color: #3B9E8F;
-            background: rgba(59, 158, 143, 0.08);
-            color: #1F6E5F;
-        }
+  /* ===== 筛选栏 ===== */
+  .filter-bar {
+    max-width: 1600px; margin: 0 auto; padding: 1rem 2rem;
+    display: flex; flex-wrap: wrap;
+    border-bottom: 1px solid #eee;
+  }
+  .filter-group {
+    display: flex; align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    border: 1px solid #ddd; background: #fff; color: #555;
+    padding: 0.4rem 0;
+    width: 96px;
+    text-align: center;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn:hover { border-color: #999; color: #000; }
+  .filter-btn.active { background: #111; border-color: #111; color: #fff; }
 
-        /* 状态指示 */
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(8px);
-            padding: 0.4rem 1.2rem;
-            border-radius: 60px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            border: 0.5px solid rgba(59, 158, 143, 0.3);
-            color: #1E2A32;
-        }
-        .green-dot {
-            width: 10px;
-            height: 10px;
-            background-color: #2C9A7A;
-            border-radius: 50%;
-            box-shadow: 0 0 4px #2C9A7A;
-            animation: pulse 1.5s infinite;
-        }
-        @keyframes pulse {
-            0% { opacity: 0.5; transform: scale(0.9);}
-            100% { opacity: 1; transform: scale(1.2);}
-        }
+  /* 「全部」按钮：灰色，和其他区分 */
+  .filter-btn.filter-all {
+    background: #eee;
+    border-color: #ddd;
+    color: #555;
+  }
+  .filter-btn.filter-all:hover { background: #e0e0e0; border-color: #ccc; color: #111; }
+  .filter-btn.filter-all.active { background: #bbb; border-color: #bbb; color: #fff; }
 
-        /* 头部区域 */
-        .hero {
-            text-align: center;
-            margin-bottom: 3rem;
-            padding: 1rem 0 0.5rem;
-        }
-        .brand {
-            font-size: 3rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            background: linear-gradient(135deg, #1F4E5C 0%, #2F7A6B 100%);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-        .tagline {
-            font-size: 1.7rem;
-            font-weight: 500;
-            color: #4B6F7E;
-            margin-top: 0.3rem;
-        }
-        .sub-intro {
-            max-width: 620px;
-            margin: 1rem auto 0;
-            color: #5D7483;
-            font-size: 1rem;
-        }
-        .slot-info {
-            margin-top: 1.8rem;
-            display: flex;
-            justify-content: center;
-            gap: 1.2rem;
-            flex-wrap: wrap;
-        }
+  /* ===== 混排网格 ===== */
+  .project-grid {
+    max-width: 1600px; margin: 0 auto; padding: 2px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: auto; grid-auto-flow: dense; gap: 2px;
+  }
+  .project-cover {
+    position: relative; display: block; overflow: hidden;
+    background: #f0f0f0; text-decoration: none; color: #fff;
+  }
+  .project-cover.landscape { grid-column: span 2; aspect-ratio: 16 / 9; }
+  .project-cover.portrait { grid-column: span 1; grid-row: span 2; aspect-ratio: 9 / 16; }
+  .project-cover img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.6s ease;
+  }
+  .project-cover:hover img { transform: scale(1.04); }
+  .details {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 1.2rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.55), transparent 50%);
+    opacity: 0; transition: opacity 0.3s ease;
+  }
+  .project-cover:hover .details { opacity: 1; }
+  .details .title { font-size: 1rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .details .description { font-size: 0.8rem; opacity: 0.85; }
 
-        /* 作品展示区 — 宽幅横向大图风格 */
-        .section-title {
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin: 2.5rem 0 1.2rem 0;
-            letter-spacing: -0.3px;
-            border-left: 4px solid #3B9E8F;
-            padding-left: 1rem;
-            color: #1F3E48;
-        }
-        
-        /* 选项卡样式 */
-        .tab-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-            margin-bottom: 2rem;
-            border-bottom: 1px solid rgba(59, 158, 143, 0.25);
-            padding-bottom: 0.6rem;
-        }
-        .tab-btn {
-            background: transparent;
-            border: none;
-            padding: 0.6rem 1.4rem;
-            font-size: 1rem;
-            font-weight: 500;
-            color: #5B7483;
-            cursor: pointer;
-            border-radius: 3rem;
-            transition: all 0.2s;
-            backdrop-filter: blur(4px);
-        }
-        .tab-btn:hover {
-            color: #1F6E5F;
-            background: rgba(59, 158, 143, 0.08);
-        }
-        .tab-btn.active {
-            background: #3B9E8F;
-            color: white;
-            box-shadow: 0 2px 6px rgba(59, 158, 143, 0.2);
-        }
-        
-        .portfolio-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-        .portfolio-item {
-            background: rgba(255, 255, 255, 0.78);
-            backdrop-filter: blur(8px);
-            border-radius: 1.8rem;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(59, 158, 143, 0.2);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-        }
-        .portfolio-item:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 20px 28px -12px rgba(0, 0, 0, 0.1);
-            border-color: rgba(59, 158, 143, 0.5);
-        }
-        /* 宽幅大图占位区 */
-        .portfolio-img {
-            width: 100%;
-            background: #E2E9F0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            aspect-ratio: 16 / 9;
-            background-image: linear-gradient(125deg, #EFF3F8 0%, #E2EAF1 100%);
-            position: relative;
-            transition: 0.2s;
-        }
-        .portfolio-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .img-placeholder-text {
-            font-size: 1rem;
-            color: #7E95A8;
-            background: rgba(255,255,240,0.5);
-            padding: 0.4rem 1.2rem;
-            border-radius: 2rem;
-            backdrop-filter: blur(4px);
-            font-weight: 500;
-        }
-        .portfolio-info {
-            padding: 1.2rem 1.8rem 1.5rem;
-        }
-        .portfolio-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #1F4E5C;
-            letter-spacing: -0.2px;
-            margin-bottom: 0.3rem;
-        }
-        .portfolio-meta {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 0.6rem;
-        }
-        .price-tag {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #2F7A6B;
-        }
-        .price-tag small {
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #6E8B9B;
-        }
-        .year-badge {
-            font-size: 0.8rem;
-            background: rgba(59, 158, 143, 0.12);
-            padding: 0.2rem 0.8rem;
-            border-radius: 30px;
-            color: #2C6A5F;
-            display: inline-block;
-            margin-bottom: 6px;
-        }
-        .portfolio-desc {
-            color: #4A6572;
-            font-size: 0.9rem;
-            line-height: 1.4;
-            margin-top: 0.5rem;
-            border-top: 1px solid rgba(59, 158, 143, 0.2);
-            padding-top: 0.7rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-        }
-        .desc-tag-list {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-        .desc-tag-list span {
-            background: rgba(106, 156, 191, 0.12);
-            border-radius: 20px;
-            padding: 0.2rem 0.7rem;
-            font-size: 0.75rem;
-            color: #2D6E7A;
-        }
+  /* ===== 回到顶部 ===== */
+  .back-to-top {
+    position: fixed; right: 1.5rem; bottom: 1.5rem;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #111; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s; z-index: 200;
+  }
+  .back-to-top.visible { opacity: 1; pointer-events: auto; }
+  .back-to-top svg { width: 18px; height: 18px; fill: currentColor; }
 
-        /* 委托流程 — 垂直时间线风格 */
-        .process-title {
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin: 2.8rem 0 1rem 0;
-            border-left: 4px solid #3B9E8F;
-            padding-left: 1rem;
-            color: #1F3E48;
-        }
-        .timeline {
-            position: relative;
-            max-width: 780px;
-            margin: 1.8rem 0 2rem 1rem;
-            padding-left: 2rem;
-        }
-        .timeline:before {
-            content: '';
-            position: absolute;
-            left: 8px;
-            top: 12px;
-            bottom: 12px;
-            width: 2px;
-            background: linear-gradient(to bottom, #3B9E8F, #B3D4E6);
-            border-radius: 2px;
-        }
-        .timeline-step {
-            position: relative;
-            margin-bottom: 2rem;
-            padding-left: 2rem;
-        }
-        .timeline-marker {
-            position: absolute;
-            left: -2px;
-            top: 0;
-            width: 20px;
-            height: 20px;
-            background: white;
-            border: 2px solid #3B9E8F;
-            border-radius: 50%;
-            background-color: #F9FCFE;
-            z-index: 2;
-            box-shadow: 0 0 0 3px rgba(59,158,143,0.15);
-        }
-        .timeline-content {
-            background: rgba(255, 255, 245, 0.7);
-            backdrop-filter: blur(8px);
-            border-radius: 1.5rem;
-            padding: 1rem 1.4rem;
-            border: 1px solid rgba(59, 158, 143, 0.2);
-            transition: 0.2s;
-        }
-        .step-header {
-            display: flex;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-            margin-bottom: 0.4rem;
-        }
-        .step-number {
-            font-weight: 800;
-            font-size: 1.2rem;
-            color: #3B9E8F;
-            background: rgba(59,158,143,0.12);
-            padding: 0 0.6rem;
-            border-radius: 30px;
-        }
-        .step-name {
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: #2B5D6E;
-        }
-        .step-desc {
-            font-size: 0.85rem;
-            color: #5B7483;
-            margin-top: 0.3rem;
-            line-height: 1.4;
-        }
-        /* 折叠通知区 */
-        .notice-wrapper {
-            margin: 2rem 0 2rem;
-            background: rgba(255, 255, 240, 0.6);
-            backdrop-filter: blur(8px);
-            border-radius: 1.5rem;
-            border: 1px solid rgba(59, 158, 143, 0.3);
-            overflow: hidden;
-        }
-        details {
-            padding: 1rem 1.5rem;
-        }
-        summary {
-            font-weight: 600;
-            cursor: pointer;
-            color: #1F6A5C;
-            list-style: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        summary::-webkit-details-marker {
-            display: none;
-        }
-        summary::before {
-            content: "📌";
-            font-size: 1.1rem;
-        }
-        .notice-text {
-            margin-top: 1rem;
-            padding-top: 0.8rem;
-            border-top: 1px solid rgba(59, 158, 143, 0.3);
-            font-size: 0.85rem;
-            color: #4C6A78;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        /* 联系栏 */
-        .contact-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin: 2rem 0 2rem;
-            padding: 1.2rem 1.8rem;
-            background: rgba(255, 255, 252, 0.8);
-            backdrop-filter: blur(12px);
-            border-radius: 2rem;
-            border: 1px solid rgba(59, 158, 143, 0.2);
-        }
-        .contact-email {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            font-size: 0.9rem;
-            color: #2C5C6E;
-        }
-        footer {
-            text-align: center;
-            padding-top: 2rem;
-            font-size: 0.8rem;
-            color: #7F98A8;
-            border-top: 0.5px solid rgba(59, 158, 143, 0.2);
-            margin-top: 1rem;
-        }
-
-        @media (max-width: 780px) {
-            .container {
-                padding: 1rem;
-            }
-            .brand {
-                font-size: 2.4rem;
-            }
-            .tagline {
-                font-size: 1.4rem;
-            }
-            .portfolio-title {
-                font-size: 1.3rem;
-            }
-            .portfolio-info {
-                padding: 1rem;
-            }
-            .timeline {
-                margin-left: 0;
-                padding-left: 1.2rem;
-            }
-            .timeline:before {
-                left: 2px;
-            }
-            .timeline-step {
-                padding-left: 1.2rem;
-            }
-            .tab-btn {
-                padding: 0.4rem 1rem;
-                font-size: 0.9rem;
-            }
-        }
-        a {
-            text-decoration: none;
-        }
-        .highlight {
-            color: #3B9E8F;
-            font-weight: 500;
-        }
-    </style>
+  /* ===== 响应式 ===== */
+  @media (max-width: 1024px) { .project-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 768px) { .project-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) {
+    .project-grid { grid-template-columns: 1fr; }
+    .project-cover.landscape { grid-column: span 1; }
+    .project-cover.portrait { grid-row: span 1; aspect-ratio: 4 / 5; }
+    .nav { display: none; }
+    .nav.open {
+      display: flex; flex-direction: column; align-items: flex-start;
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: #fff; padding: 1.5rem 2rem; border-bottom: 1px solid #eee;
+      gap: 1rem;
+    }
+    .nav.open .nav-text { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .hamburger { display: flex; }
+    .site-header { position: relative; }
+    .filter-bar { padding: 0.8rem 1rem; }
+    .filter-btn { width: 84px; }
+  }
+</style>
 </head>
 <body>
-<div class="container">
-    <!-- Hero 区域 -->
-    <div class="hero">
-        <h1 class="brand">个人接稿站</h1>
-        <div class="tagline">开放委托中</div>
-        <div class="sub-intro">
-            🎨 这里是 <strong>Akari Chen</strong>，擅长日系 / 半厚涂 / 扁平风格，<br>
-            接稿范围包括角色立绘、头像、Q版、插画、视觉设计等。
-        </div>
-        <div class="slot-info">
-            <div class="status-badge">
-                <span class="green-dot"></span>
-                <span>开放委托中 · 名额余 <strong style="color:#2C9A7A;">2</strong> 位</span>
-            </div>
-            <a href="#contact" class="btn-outline">📋 委托咨询 →</a>
-        </div>
-    </div>
 
-    <!-- 案例与报价区域 — 选项卡筛选 + 宽幅大图 -->
-    <div>
-        <h2 class="section-title">精选作品 & 报价</h2>
-        
-        <!-- 选项卡按钮组 -->
-        <div class="tab-bar">
-            <button class="tab-btn active" data-category="all">全部</button>
-            <button class="tab-btn" data-category="candy">可爱 candy</button>
-            <button class="tab-btn" data-category="pop">潮流 pop</button>
-            <button class="tab-btn" data-category="fresh">清新</button>
-            <button class="tab-btn" data-category="group">多人合唱</button>
-            <button class="tab-btn" data-category="complex">多复杂图</button>
-        </div>
-        
-        <div class="portfolio-grid" id="portfolioGrid">
-            <!-- 作品卡片 1: 可爱 candy -->
-            <div class="portfolio-item" data-category="candy">
-                <div class="portfolio-img">
-                    <div class="img-placeholder-text">✨ 可爱candy 例图位置 (替换为作品图) ✨</div>
-                </div>
-                <div class="portfolio-info">
-                    <div class="portfolio-meta">
-                        <div class="portfolio-title">可爱 candy</div>
-                        <div class="price-tag">¥700<small>+</small></div>
-                    </div>
-                    <div class="year-badge">角色设计 / 头像插画</div>
-                    <div class="portfolio-desc">
-                        <div class="desc-tag-list">
-                            <span>#甜系半厚涂</span>
-                            <span>#角色立绘</span>
-                            <span>#Q版头像</span>
-                        </div>
-                        <div>包含草图、2次修改、高清成图。适合个人收藏/社交展示。如需商用详询。</div>
-                    </div>
-                </div>
-            </div>
-            <!-- 作品卡片 2: 潮流 pop -->
-            <div class="portfolio-item" data-category="pop">
-                <div class="portfolio-img">
-                    <div class="img-placeholder-text">🎨 潮流pop 风格展示区 (替换图片)</div>
-                </div>
-                <div class="portfolio-info">
-                    <div class="portfolio-meta">
-                        <div class="portfolio-title">潮流 pop</div>
-                        <div class="price-tag">¥1000<small>+</small></div>
-                    </div>
-                    <div class="year-badge">潮酷插画 / 半身全身</div>
-                    <div class="portfolio-desc">
-                        <div class="desc-tag-list">
-                            <span>#街头潮流</span>
-                            <span>#动态构图</span>
-                            <span>#厚涂质感</span>
-                        </div>
-                        <div>潮流感色彩+硬朗线条，适合专辑封面/角色宣发。包含完整分层文件。</div>
-                    </div>
-                </div>
-            </div>
-            <!-- 作品卡片 3: 清新 -->
-            <div class="portfolio-item" data-category="fresh">
-                <div class="portfolio-img">
-                    <div class="img-placeholder-text">🍃 清新扁平插画 (待替换)</div>
-                </div>
-                <div class="portfolio-info">
-                    <div class="portfolio-meta">
-                        <div class="portfolio-title">清新</div>
-                        <div class="price-tag">¥600<small>+</small></div>
-                    </div>
-                    <div class="year-badge">治愈系/扁平风</div>
-                    <div class="portfolio-desc">
-                        <div class="desc-tag-list">
-                            <span>#柔和配色</span>
-                            <span>#治愈插画</span>
-                            <span>#轻松氛围</span>
-                        </div>
-                        <div>适用于明信片/书籍插图/头像，温暖细腻的笔触，传递恬静感。</div>
-                    </div>
-                </div>
-            </div>
-            <!-- 作品卡片 4: 多人合唱 -->
-            <div class="portfolio-item" data-category="group">
-                <div class="portfolio-img">
-                    <div class="img-placeholder-text">🎤 多人互动插画占位</div>
-                </div>
-                <div class="portfolio-info">
-                    <div class="portfolio-meta">
-                        <div class="portfolio-title">多人合唱</div>
-                        <div class="price-tag">¥1000<small>+</small></div>
-                    </div>
-                    <div class="year-badge">双人/多人互动</div>
-                    <div class="portfolio-desc">
-                        <div class="desc-tag-list">
-                            <span>#多人构图</span>
-                            <span>#情感互动</span>
-                            <span>#背景氛围</span>
-                        </div>
-                        <div>双人起接，每增一人+40%。适合企划组合、纪念插图。</div>
-                    </div>
-                </div>
-            </div>
-            <!-- 作品卡片 5: 多复杂图 -->
-            <div class="portfolio-item" data-category="complex">
-                <div class="portfolio-img">
-                    <div class="img-placeholder-text">⚡ 精细场景/复杂插图 (替换)</div>
-                </div>
-                <div class="portfolio-info">
-                    <div class="portfolio-meta">
-                        <div class="portfolio-title">多复杂图</div>
-                        <div class="price-tag">¥1500<small>+</small></div>
-                    </div>
-                    <div class="year-badge">精雕+场景/商业级</div>
-                    <div class="portfolio-desc">
-                        <div class="desc-tag-list">
-                            <span>#完整场景</span>
-                            <span>#复杂细节</span>
-                            <span>#渲染质感</span>
-                        </div>
-                        <div>高精度完成度，背景+角色深度融合，适合商稿、视觉大图。</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<header class="site-header">
+  <div class="logo"><a href="index.html" id="logoLink"></a></div>
+  <div class="hamburger" id="hamburger"><i></i><i></i><i></i></div>
+  <nav class="nav" id="nav">
+    <div class="nav-text" id="navLinks"></div>
+    <ul class="social" id="socialLinks"></ul>
+  </nav>
+</header>
 
-    <!-- 委托流程 — 垂直时间线 清晰顺序 -->
-    <div>
-        <div class="process-title">📌 委托流程 · 循序推进</div>
-        <div class="timeline">
-            <div class="timeline-step">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                    <div class="step-header">
-                        <span class="step-number">Step 1</span>
-                        <span class="step-name">填写需求表 / 私信</span>
-                    </div>
-                    <div class="step-desc">提供详细需求、参考图、风格偏好，沟通初步意向。</div>
-                </div>
-            </div>
-            <div class="timeline-step">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                    <div class="step-header">
-                        <span class="step-number">Step 2</span>
-                        <span class="step-name">报价沟通 & 确认</span>
-                    </div>
-                    <div class="step-desc">根据复杂程度、商用范围确认最终报价及工期。</div>
-                </div>
-            </div>
-            <div class="timeline-step">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                    <div class="step-header">
-                        <span class="step-number">Step 3</span>
-                        <span class="step-name">支付 10% 定金</span>
-                    </div>
-                    <div class="step-desc">定金预留档期，进入草图阶段（定金不退）。</div>
-                </div>
-            </div>
-            <div class="timeline-step">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                    <div class="step-header">
-                        <span class="step-number">Step 4</span>
-                        <span class="step-name">Demo 草图确认</span>
-                    </div>
-                    <div class="step-desc">提供草图线稿，确认动态/构图/细节走向。</div>
-                </div>
-            </div>
-            <div class="timeline-step">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                    <div class="step-header">
-                        <span class="step-number">Step 5</span>
-                        <span class="step-name">修改反馈</span>
-                    </div>
-                    <div class="step-desc">两次内微调，确保草稿方向满意。</div>
-                </div>
-            </div>
-            <div class="timeline-step">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                    <div class="step-header">
-                        <span class="step-number">Step 6</span>
-                        <span class="step-name">成稿绘制</span>
-                    </div>
-                    <div class="step-desc">精修上色，细节打磨，阶段提供进度截图。</div>
-                </div>
-            </div>
-            <div class="timeline-step">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                    <div class="step-header">
-                        <span class="step-number">Step 7</span>
-                        <span class="step-name">完稿交付</span>
-                    </div>
-                    <div class="step-desc">交付高清原图、过程图及分层文件（若需）。</div>
-                </div>
-            </div>
-            <div class="timeline-step">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                    <div class="step-header">
-                        <span class="step-number">Step 8</span>
-                        <span class="step-name">支付尾款 & 结单</span>
-                    </div>
-                    <div class="step-desc">确认成稿后结清余款，委托圆满结束。</div>
-                </div>
-            </div>
-        </div>
-        <div style="margin-top: 1rem;">
-            <a href="#" class="btn-primary" id="contactBtn">📋 开始委托 (需求表)</a>
-        </div>
-    </div>
-
-    <!-- 折叠注意事项 -->
-    <div class="notice-wrapper">
-        <details>
-            <summary>委托前请阅读 · 注意事项</summary>
-            <div class="notice-text">
-                <p>✧ 版权说明：默认个人非商用可公开，商用需额外授权费用。禁止AI训练及转售。</p>
-                <p>✧ 修改次数：草稿阶段免费微调2次，大改或增加复杂元素需协商费用。</p>
-                <p>✧ 工期预估：排单后3~10天出草稿，具体视复杂度和排单量而定。</p>
-                <p>✧ 定金约定：草图开始后定金不退，若因画师原因逾期可申请退款。</p>
-                <p>✧ 使用范围：稿件仅限约定范围使用，超出需补差价。</p>
-            </div>
-        </details>
-    </div>
-
-    <!-- 联系栏 -->
-    <div class="contact-bar" id="contact">
-        <div class="contact-email">
-            📧 委托邮箱: <strong>akari.portfolio@work.com</strong> &nbsp;| 私信: 微博/小红书 @akariart
-        </div>
-        <div style="display: flex; gap: 0.8rem;">
-            <a href="mailto:akari.portfolio@work.com?subject=委托咨询" class="btn-outline">📧 邮件咨询</a>
-            <button class="btn-outline" id="copyEmailBtn" style="cursor: pointer;">📋 复制邮箱</button>
-        </div>
-    </div>
-
-    <footer>
-        <p>© 2025 个人接稿站 · 磨砂白调设计 | 日系·半厚涂·扁平风格 | 开放委托中</p>
-        <p style="margin-top: 8px;">✨ 所有作品均为原创，未经授权请勿转载 ✨</p>
-    </footer>
+<!-- 筛选栏：全部 + 分类按钮 -->
+<div class="filter-bar">
+  <div class="filter-group" data-group="category">
+    <button class="filter-btn filter-all active" data-value="all">全部</button>
+    <span id="categoryButtons"></span>
+  </div>
 </div>
 
+<main>
+  <section class="project-grid" id="grid"></section>
+</main>
+
+<a href="#" class="back-to-top" id="backToTop" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24"><path d="M12 4l8 8h-5v8h-6v-8H4l8-8z"/></svg>
+</a>
+
+<script src="data.js"></script>
 <script>
-    // 选项卡切换功能
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const portfolioItems = document.querySelectorAll('.portfolio-item');
-    
-    function filterPortfolio(category) {
-        portfolioItems.forEach(item => {
-            if (category === 'all' || item.dataset.category === category) {
-                item.style.display = 'flex';  // 恢复flex布局 (原卡片为flex)
-            } else {
-                item.style.display = 'none';
-            }
-        });
-    }
-    
-    // 为每个选项卡绑定点击事件
-    tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            // 更新按钮激活样式
-            tabBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            // 获取筛选类别
-            const category = btn.dataset.category;
-            filterPortfolio(category);
-        });
-    });
-    
-    // 初始化显示全部
-    filterPortfolio('all');
-    
-    // 复制邮箱交互
-    const copyBtn = document.getElementById('copyEmailBtn');
-    if(copyBtn) {
-        copyBtn.addEventListener('click', () => {
-            const email = "akari.portfolio@work.com";
-            navigator.clipboard.writeText(email).then(() => {
-                const original = copyBtn.innerHTML;
-                copyBtn.innerHTML = "✓ 已复制";
-                setTimeout(() => {
-                    copyBtn.innerHTML = original;
-                }, 1500);
-            }).catch(() => alert("手动复制: " + email));
-        });
-    }
-    const contactBtn = document.getElementById('contactBtn');
-    if(contactBtn){
-        contactBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            alert("📋 可通过邮箱 akari.portfolio@work.com 索取需求表，感谢您的委托！");
-        });
-    }
-    
-    // 图片区域保留替换说明：每个 .portfolio-img 可轻松替换为 <img> 标签。
-    console.log("选项卡筛选已启用，可按风格查看作品");
+  const SITE = window.SITE || {
+    logoText: '标题0',
+    navLinks: [
+      { text: 'WORK', href: 'index.html' },
+      { text: 'CONTACT', href: 'contact.html' }
+    ],
+    socialLinks: [],
+    categories: [
+      { label: '视频', value: 'video' },
+      { label: '短片', value: 'short' },
+      { label: '其他', value: 'other' }
+    ]
+  };
+  const projects = window.PROJECTS || [];
+  const state = { category: 'all' };
+
+  const ICONS = {
+    tv: `<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><path d="M1019.54782609 345.3106087c-3.20556522-142.1133913-127.15408696-169.36069565-127.15408696-169.36069566s-96.70121739-0.53426087-222.25252174-1.60278261l91.3586087-88.15304347s14.42504348-18.16486957-10.15095652-38.46678261c-24.576-20.30191304-26.17878261-11.21947826-34.72695653-5.87686957-7.47965217 5.3426087-117.00313043 112.72904348-136.23652174 131.96243479-49.68626087 0-101.50956522-0.53426087-151.73008695-0.53426087h17.63060869S315.392 43.98747826 306.84382609 38.1106087s-9.61669565-14.42504348-34.72695652 5.87686956c-24.576 20.30191304-10.15095652 38.46678261-10.15095653 38.46678261l93.49565218 90.82434783c-101.50956522 0-189.12834783 0.53426087-229.73217392 2.13704347C-5.69878261 213.34817391 4.45217391 345.3106087 4.45217391 345.3106087s1.60278261 283.15826087 0 426.34017391c14.42504348 143.18191304 124.48278261 166.15513043 124.48278261 166.15513043s43.8093913 1.06852174 76.39930435 1.06852174c3.20556522 9.08243478 5.87686957 53.96034783 56.0973913 53.96034783 49.68626087 0 56.0973913-53.96034783 56.09739131-53.96034783s365.96869565-1.60278261 396.42156522-1.60278261c1.60278261 15.49356522 9.08243478 56.63165217 59.30295652 56.09739131 49.68626087-1.06852174 53.42608696-59.30295652 53.42608695-59.30295652s17.09634783-1.60278261 67.85113044 0c118.60591304-21.90469565 125.55130435-160.81252174 125.55130435-160.81252174s-2.13704348-285.82956522-0.53426087-427.94295652z m-102.04382609 453.05321739c0 22.43895652-17.6306087 40.60382609-39.53530435 40.60382608h-721.25217391c-21.90469565 0-39.53530435-18.16486957-39.53530435-40.60382608V320.20034783c0-22.43895652 17.6306087-40.60382609 39.53530435-40.60382609h721.25217391c21.90469565 0 39.53530435 18.16486957 39.53530435 40.60382609v478.16347826z" fill="currentColor"/><path d="M409.088 418.816l-203.264 38.912 17.408 76.288 201.216-38.912zM518.656 621.056c-49.664 106.496-94.208 26.112-94.208 26.112l-33.28 21.504s65.536 89.6 128 21.504c73.728 68.096 130.048-22.016 130.048-22.016l-30.208-19.456c0-0.512-52.736 75.776-100.352-27.648zM619.008 495.104l201.728 38.912 16.896-76.288-202.752-38.912z" fill="currentColor"/></svg>`,
+    mail: `<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><path d="M938.666667 898.517333H85.333333c-47.061333 0-85.333333-38.272-85.333333-85.333333V218.666667c0-47.061333 38.272-85.333333 85.333333-85.333334h853.333334c47.061333 0 85.333333 38.272 85.333333 85.333334v594.517333c0 47.018667-38.272 85.333333-85.333333 85.333333z m0-85.333333v42.666667-42.666667zM85.333333 218.666667v594.517333h853.205334L938.666667 218.666667H85.333333z" fill="currentColor"/><path d="M916.821333 158.464a42.794667 42.794667 0 0 1 0 60.330667l-373.333333 373.376a42.794667 42.794667 0 0 1-60.330667 0 42.837333 42.837333 0 0 1 0-60.373334l373.333334-373.333333a42.794667 42.794667 0 0 1 60.330666 0z" fill="currentColor"/><path d="M107.178667 158.464a42.794667 42.794667 0 0 0 0 60.330667l373.333333 373.376a42.794667 42.794667 0 0 0 60.330667 0 42.922667 42.922667 0 0 0 0-60.373334l-373.333334-373.333333a42.794667 42.794667 0 0 0-60.330666 0z" fill="currentColor"/></svg>`
+  };
+
+  function renderSite() {
+    document.getElementById('logoLink').textContent = SITE.logoText || '';
+    document.getElementById('navLinks').innerHTML = (SITE.navLinks || []).map(n => {
+      const isWork = (n.text || '').toUpperCase() === 'WORK';
+      return `<a href="${n.href || '#'}"${isWork ? ' class="active"' : ''}>${escapeHtml(n.text)}</a>`;
+    }).join('');
+    document.getElementById('socialLinks').innerHTML = (SITE.socialLinks || []).map(s =>
+      `<li><a href="${s.href || '#'}" target="_blank" aria-label="社交">${ICONS[s.icon] || ICONS.tv}</a></li>`
+    ).join('');
+    document.getElementById('categoryButtons').innerHTML = (SITE.categories || []).map(c =>
+      `<button class="filter-btn" data-value="${escapeAttr(c.value)}">${escapeHtml(c.label)}</button>`
+    ).join('');
+  }
+
+  const grid = document.getElementById('grid');
+  function render() {
+    const list = projects.filter(p =>
+      state.category === 'all' || p.category === state.category
+    );
+    // 作品链接：新标签页打开，避免直接跳走
+    grid.innerHTML = list.map(p => `
+      <a class="project-cover ${p.orientation}" href="${p.href || '#'}" target="_blank" rel="noopener">
+        <img src="${p.img}" alt="${escapeAttr(p.title)}" loading="lazy">
+        <div class="details">
+          <div class="title">${escapeHtml(p.title)}</div>
+          <div class="description">${escapeHtml(p.desc)}</div>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  // 筛选事件（包括「全部」）
+  document.querySelector('.filter-group').addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    document.querySelectorAll('.filter-group .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.category = btn.dataset.value;
+    render();
+  });
+
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('nav').classList.toggle('open');
+  });
+
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  function escapeHtml(s) {
+    return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+  function escapeAttr(s) { return escapeHtml(s); }
+
+  renderSite();
+  render();
 </script>
+
 </body>
 </html>
