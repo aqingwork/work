@@ -1,6 +1,7 @@
-// 由 admin.html 生成，最后更新：2026/12/2 17:20:05
+// 由 admin.html 生成，最后更新：2026/12/3 22:44:14
 window.SITE = {
   "logoText": "阿清",
+  "logoSub": "擅长动态图形制作、视频编辑、2D合成",
   "navLinks": [
     {
       "text": "WORK",
@@ -36,6 +37,10 @@ window.SITE = {
     {
       "icon": "tv",
       "href": "https://space.bilibili.com/33175627"
+    },
+    {
+      "icon": "tv",
+      "href": "mailto:aqingqaq1319@gmail.com"
     }
   ]
 };
@@ -44,7 +49,7 @@ window.PROJECTS = [
   {
     "title": "喵！阿里嘎多~ 8₍^ >ヮ<^₎",
     "desc": "洛天依",
-    "img": "img_阿里嘎多.jpg",
+    "img": "img_aLiGaDuo.jpg",
     "href": "https://www.bilibili.com/video/BV1mLyfzGEiA/",
     "category": "short",
     "orientation": "portrait"
@@ -60,7 +65,7 @@ window.PROJECTS = [
   {
     "title": "蓝色星原涂山小玉",
     "desc": "真栗",
-    "img": "img_真栗蓝色星原.jpg",
+    "img": "img_zhenLiLanSeXingYuan.jpg",
     "href": "https://www.bilibili.com/video/BV1S11LzdEwn/",
     "category": "other",
     "orientation": "landscape"
@@ -76,7 +81,7 @@ window.PROJECTS = [
   {
     "title": "花骨朵",
     "desc": "洛天依",
-    "img": "img_花骨朵.jpg",
+    "img": "img_huaGuDuo.jpg",
     "href": "https://www.bilibili.com/video/BV19ShJ6bE6H/",
     "category": "short",
     "orientation": "portrait"
@@ -84,7 +89,7 @@ window.PROJECTS = [
   {
     "title": "响彻吧",
     "desc": "洛天依",
-    "img": "img_响彻吧.jpg",
+    "img": "img_xiangCheBa.jpg",
     "href": "https://www.bilibili.com/video/BV1KKYd6pECP/",
     "category": "short",
     "orientation": "portrait"
@@ -92,7 +97,7 @@ window.PROJECTS = [
   {
     "title": "淑女的品格",
     "desc": "洛天依",
-    "img": "img_淑女.jpg",
+    "img": "img_shuNv.jpg",
     "href": "https://www.bilibili.com/video/BV1f4bH6NE8N/",
     "category": "short",
     "orientation": "portrait"
@@ -100,7 +105,7 @@ window.PROJECTS = [
   {
     "title": "天涯",
     "desc": "洛天依",
-    "img": "img_天涯.jpg",
+    "img": "img_tianYa.jpg",
     "href": "https://www.bilibili.com/video/BV1i6tJ6REaP/",
     "category": "short",
     "orientation": "portrait"
@@ -108,7 +113,7 @@ window.PROJECTS = [
   {
     "title": "花环与桂冠",
     "desc": "洛天依",
-    "img": "img_花环桂冠.jpg",
+    "img": "img_huaHuanGuiGuan.jpg",
     "href": "https://www.bilibili.com/video/BV16dt36rERg/",
     "category": "short",
     "orientation": "portrait"
@@ -124,7 +129,7 @@ window.PROJECTS = [
   {
     "title": "哑巴",
     "desc": "洛天依",
-    "img": "img_哑巴.jpg",
+    "img": "img_yaBa.jpg",
     "href": "https://www.bilibili.com/video/BV1XDtH6RERu/",
     "category": "short",
     "orientation": "portrait"
@@ -132,7 +137,7 @@ window.PROJECTS = [
   {
     "title": "人是猫",
     "desc": "洛天依",
-    "img": "img_人是猫.jpg",
+    "img": "img_renShiMao.jpg",
     "href": "https://www.bilibili.com/video/BV1jZu26pE4J/",
     "category": "short",
     "orientation": "portrait"
@@ -140,7 +145,7 @@ window.PROJECTS = [
   {
     "title": "亲爱的别生气了",
     "desc": "洛天依",
-    "img": "img_亲爱的别生气了.jpg",
+    "img": "img_qinAiDeBieShengQiLe.jpg",
     "href": "https://www.bilibili.com/video/BV1h25y6SEBr/",
     "category": "short",
     "orientation": "portrait"
@@ -148,7 +153,7 @@ window.PROJECTS = [
   {
     "title": "星降る海",
     "desc": "Rochi渃祈",
-    "img": "img_Rochi星降る海.jpg",
+    "img": "img_rochiXingJiangHai.jpg",
     "href": "https://www.bilibili.com/video/BV1E2Y165Ec2/",
     "category": "video",
     "orientation": "landscape"
@@ -156,7 +161,7 @@ window.PROJECTS = [
   {
     "title": "裹着心的光",
     "desc": "艾梨尔Ariel",
-    "img": "img_艾梨尔.jpg",
+    "img": "img_aiLiEr.jpg",
     "href": "https://www.bilibili.com/video/BV16cwgzJEjW/",
     "category": "video",
     "orientation": "landscape"
@@ -164,7 +169,7 @@ window.PROJECTS = [
   {
     "title": "东方博丽灵梦",
     "desc": "真栗",
-    "img": "img_真栗badapple.jpg",
+    "img": "img_zhenLiBadapple.jpg",
     "href": "https://www.bilibili.com/video/BV1dpVD6iEPE/",
     "category": "other",
     "orientation": "landscape"
@@ -172,7 +177,7 @@ window.PROJECTS = [
   {
     "title": "如果的事",
     "desc": "岱川Doris",
-    "img": "img_如果的事.jpg",
+    "img": "img_ruGuoDeShi.jpg",
     "href": "https://www.bilibili.com/video/BV1c27D6dELJ/",
     "category": "video",
     "orientation": "landscape"
@@ -180,7 +185,7 @@ window.PROJECTS = [
   {
     "title": "燕云苏红袖",
     "desc": "真栗",
-    "img": "img_真栗燕云.jpg",
+    "img": "img_zhenLiYanYun.jpg",
     "href": "https://www.bilibili.com/video/BV1Bmxe6bECx/",
     "category": "other",
     "orientation": "landscape"
@@ -188,7 +193,7 @@ window.PROJECTS = [
   {
     "title": "星途天城",
     "desc": "真栗",
-    "img": "img_真栗星途天城.jpg",
+    "img": "img_zhenLiXingTuTianCheng.jpg",
     "href": "https://www.bilibili.com/video/BV18Unm6qEPo/",
     "category": "other",
     "orientation": "landscape"
@@ -196,7 +201,7 @@ window.PROJECTS = [
   {
     "title": "星穹铁道知更鸟sp",
     "desc": "真栗",
-    "img": "img_真栗知更鸟sp.jpg",
+    "img": "img_zhenLiZhiGengNiaoSp.jpg",
     "href": "https://www.bilibili.com/video/BV1Ak8Q6hECg/",
     "category": "other",
     "orientation": "landscape"
@@ -204,7 +209,7 @@ window.PROJECTS = [
   {
     "title": "鸣潮秧秧sp",
     "desc": "真栗",
-    "img": "img_真栗鸣潮.jpg",
+    "img": "img_zhenLiMingChao.jpg",
     "href": "https://www.bilibili.com/video/BV1vjNK6WEgk/",
     "category": "other",
     "orientation": "landscape"
@@ -212,7 +217,7 @@ window.PROJECTS = [
   {
     "title": "紫罗兰永恒花园薇尔利特",
     "desc": "真栗",
-    "img": "img_真栗紫罗兰.jpg",
+    "img": "img_zhenLiZiLuoLan.jpg",
     "href": "https://www.bilibili.com/video/BV1DCQ3BVEgX/",
     "category": "other",
     "orientation": "landscape"
@@ -220,7 +225,7 @@ window.PROJECTS = [
   {
     "title": "异环小吱",
     "desc": "真栗",
-    "img": "img_真栗异环.jpg",
+    "img": "img_zhenLiYiHuan.jpg",
     "href": "https://www.bilibili.com/video/BV1xFo4B4EiL/",
     "category": "other",
     "orientation": "landscape"

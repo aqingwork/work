@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>站点管理</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: system-ui, sans-serif; background:#f5f5f5; color:#111; padding:2rem; line-height:1.5; }
+  h1 { font-size:1.2rem; margin-bottom:1.5rem; }
+  .layout { display:grid; grid-template-columns: 420px 1fr; gap:2rem; align-items:start; }
+  @media (max-width:1000px){ .layout{ grid-template-columns:1fr; } }
+
+  .panel { background:#fff; border-radius:8px; padding:1.5rem; box-shadow:0 1px 4px rgba(0,0,0,.06); margin-bottom:1.5rem; }
+  .panel h2 { font-size:1rem; margin-bottom:1rem; padding-bottom:.5rem; border-bottom:1px solid #eee; }
+
+  label { display:block; font-size:.8rem; color:#666; margin:.6rem 0 .25rem; }
+  input, select { width:100%; padding:.55rem .7rem; border:1px solid #ddd; border-radius:6px; font-size:.9rem; }
+  input:focus, select:focus { outline:none; border-color:#111; }
+
+  .item-row { display:flex; gap:.5rem; align-items:center; margin-bottom:.5rem; }
+  .item-row select { flex: 0 0 110px; width: 110px; }
+  .item-row input { flex: 1; min-width: 0; }
+  .item-row .btn { flex:none; padding:.45rem .7rem; font-size:.8rem; }
+
+  .btn { display:inline-block; padding:.6rem 1.2rem; border:none; border-radius:6px; font-size:.85rem; cursor:pointer; transition:.2s; }
+  .btn-primary { background:#111; color:#fff; }
+  .btn-primary:hover { background:#333; }
+  .btn-outline { background:#fff; border:1px solid #ddd; color:#333; }
+  .btn-outline:hover { border-color:#999; }
+  .btn-danger { background:#fff; border:1px solid #e55; color:#e55; }
+  .btn-danger:hover { background:#e55; color:#fff; }
+  .btn-sm { padding:.35rem .7rem; font-size:.78rem; }
+  .actions { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.2rem; }
+
+  .list-item { display:flex; gap:.6rem; align-items:center; padding:.8rem; border-bottom:1px solid #eee; }
+  .list-item:last-child { border-bottom:none; }
+  .list-item img { width:64px; height:40px; object-fit:cover; border-radius:4px; background:#eee; flex:none; }
+  .list-item .info { flex:1; font-size:.85rem; min-width:0; }
+  .list-item .info strong { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .list-item .info span { color:#999; font-size:.75rem; }
+  .list-item .order-btns { display:flex; gap:.3rem; flex:none; }
+  .empty { color:#aaa; text-align:center; padding:2rem; font-size:.85rem; }
+
+  .hint { font-size:.75rem; color:#888; margin-top:.5rem; line-height:1.6; }
+  .toast { position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%); background:#111; color:#fff; padding:.7rem 1.4rem; border-radius:999px; font-size:.85rem; opacity:0; pointer-events:none; transition:.3s; z-index:999; }
+  .toast.show { opacity:1; }
+  .sub { font-size:.75rem; color:#999; margin-top:.3rem; }
+
+  .site-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:2rem; }
+  @media (max-width:900px){ .site-grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<h1>站点管理</h1>
+
+<div class="layout">
+  <div>
+    <div class="panel">
+      <h2>添加 / 编辑作品</h2>
+      <input type="hidden" id="editIndex" value="-1">
+
+      <label>标题</label>
+      <input id="title" placeholder="标题1">
+
+      <label>作者 / 描述</label>
+      <input id="desc" placeholder="作者1">
+
+      <label>图片地址</label>
+      <input id="img" placeholder="images/1.jpg 或 https://...">
+
+      <label>链接地址（可选）</label>
+      <input id="href" placeholder="# 或 project-1.html">
+
+      <label>分类</label>
+      <select id="category"></select>
+
+      <label>方向</label>
+      <select id="orientation">
+        <option value="landscape">横屏 16:9</option>
+        <option value="portrait">竖屏 9:16</option>
+      </select>
+
+      <div class="actions">
+        <button class="btn btn-primary" onclick="saveProject()">保存作品</button>
+        <button class="btn btn-outline" onclick="resetForm()">清空表单</button>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h2 style="margin:0;border:none;padding:0;">作品列表（<span id="count">0</span>）</h2>
+        <span class="sub" style="margin:0;">靠上的先展示</span>
+      </div>
+      <div id="list"></div>
+    </div>
+
+    <div class="panel">
+      <h2>导出 / 导入</h2>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="exportDataJs()">导出 data.js</button>
+        <button class="btn btn-outline" onclick="exportJSON()">导出 data.json</button>
+        <button class="btn btn-outline" onclick="importFile()">导入文件</button>
+        <button class="btn btn-danger" onclick="clearAll()">清空全部</button>
+        <input type="file" id="fileInput" accept=".js,.json" style="display:none" onchange="handleImport(event)">
+      </div>
+      <p class="hint">
+        导出后，用下载的 <code>data.js</code> 覆盖项目里的同名文件，再 <code>git push</code> 即可更新线上。
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="panel" style="margin-top:2rem;">
+  <h2>站点设置（不常改动）</h2>
+  <div class="site-grid">
+    <div>
+      <label>Logo 文字</label>
+      <input id="logoText" placeholder="标题0">
+
+      <label>Logo 下方小字（可留空）</label>
+      <input id="logoSub" placeholder="擅长动态图形制作、视频编辑、2D合成">
+
+      <label style="margin-top:1rem;">导航链接</label>
+      <div id="navList"></div>
+      <button class="btn btn-outline btn-sm" onclick="addNav()">+ 添加导航</button>
+    </div>
+
+    <div>
+      <label>右上角小图标</label>
+      <div id="socialList"></div>
+      <button class="btn btn-outline btn-sm" onclick="addSocial()">+ 添加图标</button>
+      <p class="sub">图标类型：电视机 / 信封</p>
+    </div>
+
+    <div>
+      <label>分类按钮（显示在筛选栏，三个按钮等宽）</label>
+      <div id="categoryList"></div>
+      <button class="btn btn-outline btn-sm" onclick="addCategory()">+ 添加分类</button>
+      <p class="sub">value 用英文/数字，作品里选的分类对应这里的 value</p>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid #eee;">
+    <h2>联系页设置</h2>
+
+    <label>联系页文字</label>
+    <input id="contactText" placeholder="约稿请联系这里">
+
+    <label style="margin-top:1rem;">联系页大图标（点击跳转）</label>
+    <div id="contactLinkList"></div>
+    <button class="btn btn-outline btn-sm" onclick="addContactLink()">+ 添加联系图标</button>
+    <p class="sub">图标类型：电视机 / 信封。href 可填 B站主页、mailto:邮箱 等。</p>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="saveSite()">保存站点设置</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+  const SITE_KEY = 'portfolio_site';
+  const PROJECTS_KEY = 'portfolio_projects';
+
+  const DEFAULT_SITE = {
+    logoText: '标题0',
+    logoSub: '擅长动态图形制作、视频编辑、2D合成',
+    navLinks: [
+      { text: 'WORK', href: 'index.html' },
+      { text: 'CONTACT', href: 'contact.html' }
+    ],
+    socialLinks: [
+      { icon: 'tv', href: '#' },
+      { icon: 'mail', href: '#' }
+    ],
+    categories: [
+      { label: '视频', value: 'video' },
+      { label: '短片', value: 'short' },
+      { label: '其他', value: 'other' }
+    ],
+    contactText: '约稿请联系这里',
+    contactLinks: [
+      { icon: 'tv', href: '#' },
+      { icon: 'mail', href: '#' }
+    ]
+  };
+
+  function getSite() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(SITE_KEY));
+      if (cached) return cached;
+    } catch {}
+    if (window.SITE) return structuredClone(window.SITE);
+    return structuredClone(DEFAULT_SITE);
+  }
+  function setSite(s) { localStorage.setItem(SITE_KEY, JSON.stringify(s, null, 2)); }
+  function getList() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(PROJECTS_KEY));
+      if (Array.isArray(cached)) return cached;
+    } catch {}
+    return Array.isArray(window.PROJECTS) ? window.PROJECTS : [];
+  }
+  function setList(list) {
+    localStorage.setItem(PROJECTS_KEY, JSON.stringify(list, null, 2));
+    renderList();
+  }
+
+  function renderSiteForm() {
+    const site = getSite();
+    document.getElementById('logoText').value = site.logoText || '';
+    document.getElementById('logoSub').value = site.logoSub || '';
+
+    document.getElementById('navList').innerHTML = site.navLinks.map((n, i) => `
+      <div class="item-row">
+        <input placeholder="文字" value="${escapeAttr(n.text)}" oninput="updateNav(${i},'text',this.value)">
+        <input placeholder="链接 href（可长）" value="${escapeAttr(n.href)}" oninput="updateNav(${i},'href',this.value)">
+        <button class="btn btn-danger btn-sm" onclick="removeNav(${i})">删</button>
+      </div>
+    `).join('');
+
+    document.getElementById('socialList').innerHTML = site.socialLinks.map((s, i) => `
+      <div class="item-row">
+        <select onchange="updateSocial(${i},'icon',this.value)">
+          <option value="tv" ${s.icon==='tv'?'selected':''}>电视机</option>
+          <option value="mail" ${s.icon==='mail'?'selected':''}>信封</option>
+        </select>
+        <input placeholder="跳转链接，如 https://space.bilibili.com/xxx" value="${escapeAttr(s.href)}" oninput="updateSocial(${i},'href',this.value)">
+        <button class="btn btn-danger btn-sm" onclick="removeSocial(${i})">删</button>
+      </div>
+    `).join('');
+
+    document.getElementById('categoryList').innerHTML = site.categories.map((c, i) => `
+      <div class="item-row">
+        <input placeholder="显示文字" value="${escapeAttr(c.label)}" oninput="updateCategory(${i},'label',this.value)">
+        <input placeholder="value（英文/数字）" value="${escapeAttr(c.value)}" oninput="updateCategory(${i},'value',this.value)">
+        <button class="btn btn-danger btn-sm" onclick="removeCategory(${i})">删</button>
+      </div>
+    `).join('');
+
+    document.getElementById('contactText').value = site.contactText || '';
+    document.getElementById('contactLinkList').innerHTML = site.contactLinks.map((c, i) => `
+      <div class="item-row">
+        <select onchange="updateContactLink(${i},'icon',this.value)">
+          <option value="tv" ${c.icon==='tv'?'selected':''}>电视机</option>
+          <option value="mail" ${c.icon==='mail'?'selected':''}>信封</option>
+        </select>
+        <input placeholder="跳转链接，如 https://space.bilibili.com/xxx 或 mailto:..." value="${escapeAttr(c.href)}" oninput="updateContactLink(${i},'href',this.value)">
+        <button class="btn btn-danger btn-sm" onclick="removeContactLink(${i})">删</button>
+      </div>
+    `).join('');
+
+    const sel = document.getElementById('category');
+    const current = sel.value;
+    sel.innerHTML = site.categories
+      .map(c => `<option value="${escapeAttr(c.value)}">${escapeHtml(c.label)}</option>`).join('');
+    if (current) sel.value = current;
+  }
+
+  function saveSite() {
+    const site = getSite();
+    site.logoText = document.getElementById('logoText').value.trim() || '标题0';
+    site.logoSub = document.getElementById('logoSub').value.trim();
+    site.contactText = document.getElementById('contactText').value.trim();
+    setSite(site);
+    renderSiteForm();
+    toast('站点设置已保存');
+  }
+
+  function addNav() {
+    const site = getSite(); site.navLinks.push({ text: '新导航', href: '#' });
+    setSite(site); renderSiteForm();
+  }
+  function removeNav(i) {
+    const site = getSite(); site.navLinks.splice(i,1); setSite(site); renderSiteForm();
+  }
+  function updateNav(i, key, val) {
+    const site = getSite(); site.navLinks[i][key] = val; setSite(site);
+  }
+
+  function addSocial() {
+    const site = getSite(); site.socialLinks.push({ icon: 'tv', href: '#' });
+    setSite(site); renderSiteForm();
+  }
+  function removeSocial(i) {
+    const site = getSite(); site.socialLinks.splice(i,1); setSite(site); renderSiteForm();
+  }
+  function updateSocial(i, key, val) {
+    const site = getSite(); site.socialLinks[i][key] = val; setSite(site);
+  }
+
+  function addCategory() {
+    const site = getSite(); site.categories.push({ label: '新分类', value: 'x' + Date.now() });
+    setSite(site); renderSiteForm();
+  }
+  function removeCategory(i) {
+    const site = getSite(); site.categories.splice(i,1); setSite(site); renderSiteForm();
+  }
+  function updateCategory(i, key, val) {
+    const site = getSite(); site.categories[i][key] = val; setSite(site);
+  }
+
+  function addContactLink() {
+    const site = getSite(); site.contactLinks.push({ icon: 'tv', href: '#' });
+    setSite(site); renderSiteForm();
+  }
+  function removeContactLink(i) {
+    const site = getSite(); site.contactLinks.splice(i,1); setSite(site); renderSiteForm();
+  }
+  function updateContactLink(i, key, val) {
+    const site = getSite(); site.contactLinks[i][key] = val; setSite(site);
+  }
+
+  function saveProject() {
+    const idx = parseInt(document.getElementById('editIndex').value);
+    const item = {
+      title: document.getElementById('title').value.trim() || '未命名',
+      desc: document.getElementById('desc').value.trim() || '',
+      img: document.getElementById('img').value.trim() || '',
+      href: document.getElementById('href').value.trim() || '#',
+      category: document.getElementById('category').value,
+      orientation: document.getElementById('orientation').value,
+    };
+    if (!item.img) { toast('请填写图片地址'); return; }
+    if (!item.category) { toast('请先在站点设置里添加分类'); return; }
+
+    const list = getList();
+    if (idx >= 0) {
+      list[idx] = item;
+    } else {
+      list.unshift(item);
+    }
+    setList(list);
+    resetForm();
+    toast(idx >= 0 ? '已更新' : '已添加');
+  }
+
+  function resetForm() {
+    document.getElementById('editIndex').value = '-1';
+    ['title','desc','img','href'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('orientation').value = 'landscape';
+  }
+
+  function renderList() {
+    const list = getList();
+    document.getElementById('count').textContent = list.length;
+    const box = document.getElementById('list');
+    if (!list.length) {
+      box.innerHTML = '<div class="empty">还没有作品，用左侧表单添加吧</div>';
+      return;
+    }
+    const site = getSite();
+    const catLabel = v => (site.categories.find(c => c.value === v) || {}).label || v;
+    box.innerHTML = list.map((p, i) => `
+      <div class="list-item">
+        <img src="${p.img}" alt="">
+        <div class="info">
+          <strong>${escapeHtml(p.title)}</strong>
+          <span>${escapeHtml(catLabel(p.category))} · ${p.orientation === 'landscape' ? '横' : '竖'}</span>
+        </div>
+        <div class="order-btns">
+          <button class="btn btn-outline btn-sm" onclick="moveItem(${i}, -1)" ${i===0?'disabled':''} title="上移">↑</button>
+          <button class="btn btn-outline btn-sm" onclick="moveItem(${i}, 1)" ${i===list.length-1?'disabled':''} title="下移">↓</button>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="editItem(${i})">编辑</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteItem(${i})">删除</button>
+      </div>
+    `).join('');
+  }
+
+  function moveItem(i, dir) {
+    const list = getList();
+    const j = i + dir;
+    if (j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]];
+    setList(list);
+    toast(dir === -1 ? '已上移' : '已下移');
+  }
+
+  function editItem(i) {
+    const p = getList()[i];
+    document.getElementById('editIndex').value = i;
+    document.getElementById('title').value = p.title;
+    document.getElementById('desc').value = p.desc;
+    document.getElementById('img').value = p.img;
+    document.getElementById('href').value = p.href;
+    document.getElementById('category').value = p.category;
+    document.getElementById('orientation').value = p.orientation;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function deleteItem(i) {
+    if (!confirm('确定删除这个作品？')) return;
+    const list = getList(); list.splice(i,1); setList(list);
+  }
+
+  function clearAll() {
+    if (!confirm('确定清空全部作品和站点设置？此操作不可撤销。')) return;
+    localStorage.removeItem(PROJECTS_KEY);
+    localStorage.removeItem(SITE_KEY);
+    renderSiteForm(); renderList();
+    toast('已清空');
+  }
+
+  function exportDataJs() {
+    const site = getSite();
+    const list = getList();
+    const content =
+      '// 由 admin.html 生成，最后更新：' + new Date().toLocaleString('zh-CN') + '\n' +
+      'window.SITE = ' + JSON.stringify(site, null, 2) + ';\n\n' +
+      'window.PROJECTS = ' + JSON.stringify(list, null, 2) + ';\n';
+    download(content, 'data.js', 'text/javascript');
+    toast('已导出 data.js');
+  }
+
+  function exportJSON() {
+    const data = { site: getSite(), projects: getList() };
+    download(JSON.stringify(data, null, 2), 'data.json', 'application/json');
+    toast('已导出 data.json');
+  }
+
+  function download(content, filename, type) {
+    const blob = new Blob([content], { type });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function importFile() { document.getElementById('fileInput').click(); }
+
+  function handleImport(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const text = ev.target.result;
+        let site, list;
+        if (file.name.endsWith('.json')) {
+          const data = JSON.parse(text);
+          site = data.site; list = data.projects;
+        } else {
+          const siteMatch = text.match(/window\.SITE\s*=\s*(\{[\s\S]*?\});/);
+          const projMatch = text.match(/window\.PROJECTS\s*=\s*(\[[\s\S]*\]);/);
+          site = siteMatch ? JSON.parse(siteMatch[1]) : null;
+          list = projMatch ? JSON.parse(projMatch[1]) : [];
+        }
+        if (site) setSite(site);
+        setList(Array.isArray(list) ? list : []);
+        renderSiteForm();
+        toast('导入成功');
+      } catch (err) {
+        toast('导入失败：文件格式不正确');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  }
+
+  function escapeHtml(s) {
+    return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+  function escapeAttr(s) { return escapeHtml(s); }
+
+  let toastTimer;
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+  }
+
+  (function initFromDataJs() {
+    try {
+      if (!localStorage.getItem(SITE_KEY) && window.SITE) setSite(structuredClone(window.SITE));
+      const cached = JSON.parse(localStorage.getItem(PROJECTS_KEY) || 'null');
+      if (!Array.isArray(cached) && Array.isArray(window.PROJECTS)) {
+        localStorage.setItem(PROJECTS_KEY, JSON.stringify(window.PROJECTS, null, 2));
+      }
+    } catch {}
+  })();
+
+  renderSiteForm();
+  renderList();
+</script>
+</body>
+</html>

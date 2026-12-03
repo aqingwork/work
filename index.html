@@ -11,14 +11,20 @@
     background: #fff; color: #111; line-height: 1.5;
   }
 
-  /* ===== 顶部导航 ===== */
+  /* ===== 顶部导航：拉开上下留白 ===== */
   .site-header {
     position: sticky; top: 0; background: #fff; z-index: 100;
     display: flex; justify-content: space-between; align-items: center;
-    padding: 1.2rem 2rem; border-bottom: 1px solid #eee;
+    padding: 1.8rem 2rem;              /* 上下更松 */
+    border-bottom: 1px solid #eee;
   }
-  .logo { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.1em; }
+  .logo-wrap { display: flex; flex-direction: column; gap: 0.35rem; }  /* 标题与小字间留缝 */
+  .logo { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.1em; line-height: 1.3; }
   .logo a { text-decoration: none; color: inherit; }
+  .logo-sub {
+    font-size: 0.72rem; color: #888; font-weight: 400;
+    letter-spacing: 0.04em; line-height: 1.5;
+  }
 
   .nav { display: flex; align-items: center; gap: 1.6rem; }
   .nav-text { display: flex; align-items: center; gap: 1.6rem; }
@@ -36,50 +42,61 @@
   .hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; }
   .hamburger i { display: block; width: 22px; height: 2px; background: #111; }
 
-  /* ===== 筛选栏 ===== */
+  /* ===== 筛选栏：与 header、网格都拉开 ===== */
   .filter-bar {
-    max-width: 1600px; margin: 0 auto; padding: 1rem 2rem;
+    max-width: 1600px; margin: 0 auto;
+    padding: 1.6rem 2rem;              /* 上下更松 */
     display: flex; flex-wrap: wrap;
     border-bottom: 1px solid #eee;
   }
-  .filter-group {
-    display: flex; align-items: center;
-    gap: 0.9rem;
-    flex-wrap: wrap;
-  }
+  .filter-group { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
   .filter-btn {
     border: 1px solid #ddd; background: #fff; color: #555;
-    padding: 0.4rem 0;
-    width: 96px;
-    text-align: center;
-    border-radius: 999px;
-    font-size: 0.8rem;
+    padding: 0.4rem 0; width: 96px; text-align: center;
+    border-radius: 999px; font-size: 0.8rem;
     cursor: pointer; transition: all 0.2s;
   }
   .filter-btn:hover { border-color: #999; color: #000; }
   .filter-btn.active { background: #111; border-color: #111; color: #fff; }
-
-  /* 「全部」按钮：灰色，和其他区分 */
-  .filter-btn.filter-all {
-    background: #eee;
-    border-color: #ddd;
-    color: #555;
-  }
+  .filter-btn.filter-all { background: #eee; border-color: #ddd; color: #555; }
   .filter-btn.filter-all:hover { background: #e0e0e0; border-color: #ccc; color: #111; }
   .filter-btn.filter-all.active { background: #bbb; border-color: #bbb; color: #fff; }
 
-  /* ===== 混排网格 ===== */
-  .project-grid {
-    max-width: 1600px; margin: 0 auto; padding: 2px;
+  /* ===== 全部视图 ===== */
+  .overview { max-width: 1600px; margin: 0 auto; padding: 3rem 2.5rem 4rem; }
+  .cat-section { margin-bottom: 4.5rem; }
+  .cat-section:last-child { margin-bottom: 0; }
+  .cat-title {
+    font-size: 1.25rem; font-weight: 600; letter-spacing: 0.08em;
+    padding-bottom: 0.75rem; margin-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+    display: flex; align-items: baseline; gap: 0.75rem;
+  }
+  .cat-title .count { font-size: 0.8rem; color: #999; font-weight: 400; }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 24px;
+  }
+  .cat-grid .project-cover.landscape { grid-column: span 2; aspect-ratio: 16 / 9; }
+  .cat-grid .project-cover.portrait  { grid-column: span 1; aspect-ratio: 9 / 16; }
+
+  /* ===== 筛选单类视图 ===== */
+  .single-grid {
+    max-width: 1600px; margin: 0 auto; padding: 3rem 2.5rem 4rem;
     display: grid; grid-template-columns: repeat(4, 1fr);
     grid-auto-rows: auto; grid-auto-flow: dense; gap: 2px;
   }
+  .single-grid .project-cover.landscape { grid-column: span 2; aspect-ratio: 16 / 9; }
+  .single-grid .project-cover.portrait  { grid-column: span 1; grid-row: span 2; aspect-ratio: 9 / 16; }
+
+  /* ===== 卡片通用 ===== */
   .project-cover {
     position: relative; display: block; overflow: hidden;
     background: #f0f0f0; text-decoration: none; color: #fff;
+    border-radius: 6px;
   }
-  .project-cover.landscape { grid-column: span 2; aspect-ratio: 16 / 9; }
-  .project-cover.portrait { grid-column: span 1; grid-row: span 2; aspect-ratio: 9 / 16; }
   .project-cover img {
     width: 100%; height: 100%; object-fit: cover; display: block;
     transition: transform 0.6s ease;
@@ -109,12 +126,29 @@
   .back-to-top svg { width: 18px; height: 18px; fill: currentColor; }
 
   /* ===== 响应式 ===== */
-  @media (max-width: 1024px) { .project-grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 768px) { .project-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 1024px) {
+    .overview { padding: 2.5rem 2rem 3rem; }
+    .cat-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .cat-grid .project-cover.landscape { grid-column: span 2; }
+    .single-grid { grid-template-columns: repeat(3, 1fr); padding: 2.5rem 2rem 3rem; }
+  }
+  @media (max-width: 768px) {
+    .site-header { padding: 1.4rem 1.5rem; }
+    .filter-bar { padding: 1.2rem 1.5rem; }
+    .overview { padding: 2rem 1rem 2.5rem; }
+    .cat-section { margin-bottom: 3rem; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .cat-grid .project-cover.landscape { grid-column: span 2; }
+    .single-grid { grid-template-columns: repeat(2, 1fr); padding: 2rem 1rem 2.5rem; }
+  }
   @media (max-width: 640px) {
-    .project-grid { grid-template-columns: 1fr; }
-    .project-cover.landscape { grid-column: span 1; }
-    .project-cover.portrait { grid-row: span 1; aspect-ratio: 4 / 5; }
+    .site-header { padding: 1.2rem 1rem; }
+    .filter-bar { padding: 1rem; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .cat-grid .project-cover.portrait { aspect-ratio: 3 / 4; }
+    .single-grid { grid-template-columns: 1fr; }
+    .single-grid .project-cover.landscape { grid-column: span 1; }
+    .single-grid .project-cover.portrait { grid-row: span 1; aspect-ratio: 4 / 5; }
     .nav { display: none; }
     .nav.open {
       display: flex; flex-direction: column; align-items: flex-start;
@@ -125,15 +159,18 @@
     .nav.open .nav-text { flex-direction: column; align-items: flex-start; gap: 1rem; }
     .hamburger { display: flex; }
     .site-header { position: relative; }
-    .filter-bar { padding: 0.8rem 1rem; }
     .filter-btn { width: 84px; }
+    .logo-sub { font-size: 0.68rem; }
   }
 </style>
 </head>
 <body>
 
 <header class="site-header">
-  <div class="logo"><a href="index.html" id="logoLink"></a></div>
+  <div class="logo-wrap">
+    <div class="logo"><a href="index.html" id="logoLink"></a></div>
+    <div class="logo-sub" id="logoSub"></div>
+  </div>
   <div class="hamburger" id="hamburger"><i></i><i></i><i></i></div>
   <nav class="nav" id="nav">
     <div class="nav-text" id="navLinks"></div>
@@ -141,7 +178,6 @@
   </nav>
 </header>
 
-<!-- 筛选栏：全部 + 分类按钮 -->
 <div class="filter-bar">
   <div class="filter-group" data-group="category">
     <button class="filter-btn filter-all active" data-value="all">全部</button>
@@ -150,7 +186,8 @@
 </div>
 
 <main>
-  <section class="project-grid" id="grid"></section>
+  <section class="overview" id="overview"></section>
+  <section class="single-grid" id="singleGrid" style="display:none"></section>
 </main>
 
 <a href="#" class="back-to-top" id="backToTop" aria-label="回到顶部">
@@ -161,16 +198,10 @@
 <script>
   const SITE = window.SITE || {
     logoText: '标题0',
-    navLinks: [
-      { text: 'WORK', href: 'index.html' },
-      { text: 'CONTACT', href: 'contact.html' }
-    ],
+    logoSub: '擅长动态图形制作、视频编辑、2D合成',
+    navLinks: [{ text:'WORK', href:'index.html' },{ text:'CONTACT', href:'contact.html' }],
     socialLinks: [],
-    categories: [
-      { label: '视频', value: 'video' },
-      { label: '短片', value: 'short' },
-      { label: '其他', value: 'other' }
-    ]
+    categories: [{label:'视频',value:'video'},{label:'短片',value:'short'},{label:'其他',value:'other'}]
   };
   const projects = window.PROJECTS || [];
   const state = { category: 'all' };
@@ -182,6 +213,10 @@
 
   function renderSite() {
     document.getElementById('logoLink').textContent = SITE.logoText || '';
+    const sub = SITE.logoSub || '';
+    document.getElementById('logoSub').textContent = sub;
+    document.getElementById('logoSub').style.display = sub ? '' : 'none';
+
     document.getElementById('navLinks').innerHTML = (SITE.navLinks || []).map(n => {
       const isWork = (n.text || '').toUpperCase() === 'WORK';
       return `<a href="${n.href || '#'}"${isWork ? ' class="active"' : ''}>${escapeHtml(n.text)}</a>`;
@@ -194,31 +229,58 @@
     ).join('');
   }
 
-  const grid = document.getElementById('grid');
-  function render() {
-    const list = projects.filter(p =>
-      state.category === 'all' || p.category === state.category
-    );
-    // 作品链接：新标签页打开，避免直接跳走
-    grid.innerHTML = list.map(p => `
+  const overview = document.getElementById('overview');
+  const singleGrid = document.getElementById('singleGrid');
+
+  function cardHtml(p, idx) {
+    return `
       <a class="project-cover ${p.orientation}" href="${p.href || '#'}" target="_blank" rel="noopener">
-        <img src="${p.img}" alt="${escapeAttr(p.title)}" loading="lazy">
+        <img src="${p.img}" alt="${escapeAttr(p.title)}"
+             ${idx < 6 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
         <div class="details">
           <div class="title">${escapeHtml(p.title)}</div>
           <div class="description">${escapeHtml(p.desc)}</div>
         </div>
-      </a>
-    `).join('');
+      </a>`;
   }
 
-  // 筛选事件（包括「全部」）
+  function renderOverview() {
+    const cats = SITE.categories || [];
+    overview.innerHTML = cats.map(cat => {
+      const items = projects.filter(p => p.category === cat.value);
+      if (!items.length) return '';
+      return `
+        <section class="cat-section">
+          <h2 class="cat-title">${escapeHtml(cat.label)} <span class="count">${items.length}</span></h2>
+          <div class="cat-grid">${items.map((p,i)=>cardHtml(p,i)).join('')}</div>
+        </section>`;
+    }).join('');
+  }
+
+  function renderSingle(cat) {
+    const list = projects.filter(p => p.category === cat);
+    singleGrid.innerHTML = list.map((p,i)=>cardHtml(p,i)).join('');
+  }
+
+  function switchView(cat) {
+    state.category = cat;
+    if (cat === 'all') {
+      overview.style.display = '';
+      singleGrid.style.display = 'none';
+      renderOverview();
+    } else {
+      overview.style.display = 'none';
+      singleGrid.style.display = '';
+      renderSingle(cat);
+    }
+  }
+
   document.querySelector('.filter-group').addEventListener('click', e => {
     const btn = e.target.closest('.filter-btn');
     if (!btn) return;
     document.querySelectorAll('.filter-group .filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    state.category = btn.dataset.value;
-    render();
+    switchView(btn.dataset.value);
   });
 
   document.getElementById('hamburger').addEventListener('click', () => {
@@ -236,7 +298,7 @@
   function escapeAttr(s) { return escapeHtml(s); }
 
   renderSite();
-  render();
+  switchView('all');
 </script>
 
 </body>
