@@ -1,4 +1,4 @@
-// 由 admin.html 生成，最后更新：2026/12/5 05:26:44
+// 由 admin.html 生成，最后更新：2026/12/5 06:02:59
 window.SITE = {
   "logoText": "阿清",
   "logoSub": "擅长动态图形制作、视频编辑、2D合成",
@@ -32,7 +32,7 @@ window.SITE = {
       "value": "other"
     }
   ],
-  "contactText": "感谢各位老师一直以来让我能够参与制作这么多精彩的作品。 今后也请多多关照！工作请联系aqingqaq1319@gmail.com",
+  "contactText": "感谢各位老师一直以来让我能够参与制作这么多精彩的作品。 今后也请多多关照！工作请联系aqingqaq1319@gmail.com或者主页发送私信~",
   "contactLinks": [
     {
       "icon": "tv",
