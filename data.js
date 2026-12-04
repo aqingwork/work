@@ -1,4 +1,4 @@
-// 由 admin.html 生成，最后更新：2026/12/3 22:44:14
+// 由 admin.html 生成，最后更新：2026/12/5 05:26:44
 window.SITE = {
   "logoText": "阿清",
   "logoSub": "擅长动态图形制作、视频编辑、2D合成",
@@ -32,20 +32,24 @@ window.SITE = {
       "value": "other"
     }
   ],
-  "contactText": "感谢各位老师一直以来让我能够参与制作这么多精彩的作品。 今后也请多多关照！工作请联系。",
+  "contactText": "感谢各位老师一直以来让我能够参与制作这么多精彩的作品。 今后也请多多关照！工作请联系aqingqaq1319@gmail.com",
   "contactLinks": [
     {
       "icon": "tv",
       "href": "https://space.bilibili.com/33175627"
-    },
-    {
-      "icon": "tv",
-      "href": "mailto:aqingqaq1319@gmail.com"
     }
   ]
 };
 
 window.PROJECTS = [
+  {
+    "title": "譬如我",
+    "desc": "洛天依",
+    "img": "img_piruwo.jpg",
+    "href": "https://www.bilibili.com/video/BV1MJkxzyE8u/",
+    "category": "short",
+    "orientation": "portrait"
+  },
   {
     "title": "喵！阿里嘎多~ 8₍^ >ヮ<^₎",
     "desc": "洛天依",
@@ -63,6 +67,14 @@ window.PROJECTS = [
     "orientation": "portrait"
   },
   {
+    "title": "盲目シャボン",
+    "desc": "洛天依",
+    "img": "img_BlindBubbles.jpg",
+    "href": "https://www.bilibili.com/video/BV1AAa36XEuk/",
+    "category": "short",
+    "orientation": "portrait"
+  },
+  {
     "title": "蓝色星原涂山小玉",
     "desc": "真栗",
     "img": "img_zhenLiLanSeXingYuan.jpg",
@@ -71,10 +83,10 @@ window.PROJECTS = [
     "orientation": "landscape"
   },
   {
-    "title": "盲目シャボン",
+    "title": "人是猫",
     "desc": "洛天依",
-    "img": "img_BlindBubbles.jpg",
-    "href": "https://www.bilibili.com/video/BV1AAa36XEuk/",
+    "img": "img_renShiMao.jpg",
+    "href": "https://www.bilibili.com/video/BV1jZu26pE4J/",
     "category": "short",
     "orientation": "portrait"
   },
@@ -127,22 +139,6 @@ window.PROJECTS = [
     "orientation": "portrait"
   },
   {
-    "title": "哑巴",
-    "desc": "洛天依",
-    "img": "img_yaBa.jpg",
-    "href": "https://www.bilibili.com/video/BV1XDtH6RERu/",
-    "category": "short",
-    "orientation": "portrait"
-  },
-  {
-    "title": "人是猫",
-    "desc": "洛天依",
-    "img": "img_renShiMao.jpg",
-    "href": "https://www.bilibili.com/video/BV1jZu26pE4J/",
-    "category": "short",
-    "orientation": "portrait"
-  },
-  {
     "title": "亲爱的别生气了",
     "desc": "洛天依",
     "img": "img_qinAiDeBieShengQiLe.jpg",
@@ -151,18 +147,98 @@ window.PROJECTS = [
     "orientation": "portrait"
   },
   {
-    "title": "星降る海",
-    "desc": "Rochi渃祈",
-    "img": "img_rochiXingJiangHai.jpg",
-    "href": "https://www.bilibili.com/video/BV1E2Y165Ec2/",
+    "title": "哑巴",
+    "desc": "洛天依",
+    "img": "img_yaBa.jpg",
+    "href": "https://www.bilibili.com/video/BV1XDtH6RERu/",
+    "category": "short",
+    "orientation": "portrait"
+  },
+  {
+    "title": "Saja Boys Your Idol",
+    "desc": "Dokibird",
+    "img": "img_uidol.jpg",
+    "href": "https://www.youtube.com/shorts/VpQLI_G5WIM",
+    "category": "short",
+    "orientation": "portrait"
+  },
+  {
+    "title": "Huntrix Golden",
+    "desc": "Dokibird",
+    "img": "img_golden.jpg",
+    "href": "https://www.youtube.com/shorts/SxrgJ7QSvzY",
+    "category": "short",
+    "orientation": "portrait"
+  },
+  {
+    "title": "Saja Boys Soda Pop",
+    "desc": "Dokibird",
+    "img": "img_soda.jpg",
+    "href": "https://www.youtube.com/shorts/xXu0tnUsf7U",
+    "category": "short",
+    "orientation": "portrait"
+  },
+  {
+    "title": "Soulja Boy Crank That",
+    "desc": "Dokibird",
+    "img": "img_soulja.jpg",
+    "href": "https://www.youtube.com/shorts/jXJ3GI4C7Uo",
+    "category": "short",
+    "orientation": "portrait"
+  },
+  {
+    "title": "NSYNC Bye Bye Bye",
+    "desc": "Dokibird",
+    "img": "img_deadpool.jpg",
+    "href": "https://www.youtube.com/shorts/rSnC4VpAN_Q",
+    "category": "short",
+    "orientation": "portrait"
+  },
+  {
+    "title": "Bling-Bang-Bang-Born",
+    "desc": "Dokibird",
+    "img": "img_bling.jpg",
+    "href": "https://www.youtube.com/shorts/bKGd_T7GIwc",
+    "category": "short",
+    "orientation": "portrait"
+  },
+  {
+    "title": "夜もすがら君想ふ",
+    "desc": "輝星不灰心",
+    "img": "img_kisei1.jpg",
+    "href": "https://www.bilibili.com/video/BV1oWqDBbEpf/",
     "category": "video",
     "orientation": "landscape"
   },
   {
-    "title": "裹着心的光",
-    "desc": "艾梨尔Ariel",
-    "img": "img_aiLiEr.jpg",
-    "href": "https://www.bilibili.com/video/BV16cwgzJEjW/",
+    "title": "Fashionable",
+    "desc": "HeartTune",
+    "img": "img_fashionable.jpg",
+    "href": "https://www.bilibili.com/video/BV1ePs2zYEyy/",
+    "category": "video",
+    "orientation": "landscape"
+  },
+  {
+    "title": "アシタノヒカリ",
+    "desc": "四六時Shirokuji",
+    "img": "img_4610mingrizhiguang.jpg",
+    "href": "https://www.bilibili.com/video/BV1Pnd8YTEAh/",
+    "category": "video",
+    "orientation": "landscape"
+  },
+  {
+    "title": "回春",
+    "desc": "四六時Shirokuji",
+    "img": "img_4610huichun.jpg",
+    "href": "https://www.bilibili.com/video/BV11oRFB1EBY/",
+    "category": "video",
+    "orientation": "landscape"
+  },
+  {
+    "title": "星降る海",
+    "desc": "Rochi渃祈",
+    "img": "img_rochiXingJiangHai.jpg",
+    "href": "https://www.bilibili.com/video/BV1E2Y165Ec2/",
     "category": "video",
     "orientation": "landscape"
   },
@@ -227,6 +303,14 @@ window.PROJECTS = [
     "desc": "真栗",
     "img": "img_zhenLiYiHuan.jpg",
     "href": "https://www.bilibili.com/video/BV1xFo4B4EiL/",
+    "category": "other",
+    "orientation": "landscape"
+  },
+  {
+    "title": "寂寞的人伤心的歌",
+    "desc": "星瞳_Official",
+    "img": "img_xingtong.jpg",
+    "href": "https://www.bilibili.com/video/BV1XacczVEks/",
     "category": "other",
     "orientation": "landscape"
   }
